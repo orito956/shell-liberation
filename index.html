@@ -1,0 +1,408 @@
+<!doctype html>
+<html lang="ja">
+<head>
+<meta charset="utf-8" />
+<meta name="viewport" content="width=device-width,initial-scale=1" />
+<title>殻解教 — The Church of Shell Liberation (Fiction)</title>
+<meta name="description" content="創作設定の架空教団ページ。象徴的な“脱殻＝精神的覚醒”をテーマにしたビジュアルページです。">
+
+<!-- Google font fallback (optional) -->
+<link href="https://fonts.googleapis.com/css2?family=Noto+Serif+JP:wght@400;700&family=Inter:wght@300;500;700&display=swap" rel="stylesheet">
+
+<style>
+  :root{
+    --bg: #060607;
+    --surface: #0f0f10;
+    --muted: #cfcfcf;
+    --accent: #e6d59b; /* gold */
+    --white: #f7f7f7;
+    --glass: rgba(255,255,255,0.03);
+  }
+
+  /* Reset */
+  *{box-sizing:border-box}
+  html,body{height:100%}
+  body{
+    margin:0;
+    background:linear-gradient(180deg,var(--bg),#070707 60%);
+    color:var(--muted);
+    font-family: "Inter", "Noto Serif JP", system-ui, -apple-system, "Hiragino Kaku Gothic ProN", "Yu Gothic", "Meiryo", sans-serif;
+    -webkit-font-smoothing:antialiased;
+    -moz-osx-font-smoothing:grayscale;
+    overflow-x:hidden;
+  }
+
+  /* Header */
+  header{
+    position:fixed;
+    left:0;right:0;top:0;
+    height:70px;
+    display:flex;
+    align-items:center;
+    justify-content:space-between;
+    padding:12px 28px;
+    z-index:40;
+    background:linear-gradient(180deg, rgba(6,6,6,0.6), rgba(6,6,6,0.2));
+    border-bottom:1px solid rgba(230,213,155,0.06);
+    backdrop-filter: blur(4px);
+  }
+  .brand{
+    display:flex;align-items:center;gap:12px;
+  }
+  .logo{
+    width:46px;height:46px;border-radius:8px;
+    background:linear-gradient(135deg,#111 30%, rgba(230,213,155,0.06) 100%);
+    display:flex;align-items:center;justify-content:center;
+    color:var(--accent); font-weight:700; font-family:"Noto Serif JP";
+    box-shadow: 0 4px 18px rgba(0,0,0,0.6), inset 0 -6px 18px rgba(230,213,155,0.03);
+  }
+  .brand h1{font-size:16px;margin:0;color:var(--accent);letter-spacing:0.06em}
+  nav{display:flex;gap:18px;align-items:center}
+  nav a{color:var(--muted);text-decoration:none;font-weight:500;font-size:14px;opacity:0.95}
+  nav a:hover{color:var(--accent)}
+
+  /* Hero */
+  .hero{
+    position:relative;
+    height:100vh;
+    min-height:680px;
+    display:flex;
+    align-items:center;
+    justify-content:center;
+    text-align:center;
+    padding:0 24px;
+    overflow:hidden;
+  }
+  /* canvas for particles sits behind */
+  #particle-canvas{
+    position:absolute;left:0;top:0;width:100%;height:100%;z-index:0;
+  }
+  .hero-inner{
+    position:relative;z-index:2;max-width:960px;padding-top:80px;
+    transform:translateY(-10px);
+  }
+  .kicker{color:var(--accent);font-weight:600;letter-spacing:0.08em;font-size:13px;margin-bottom:18px}
+  .hero-title{
+    color:var(--white);
+    font-family:"Noto Serif JP", serif;
+    font-size:44px;line-height:1.02;margin:0 0 18px;
+    text-shadow:0 10px 30px rgba(0,0,0,0.6);
+    opacity:0; transform:translateY(18px);
+    transition: all 900ms cubic-bezier(.2,.9,.3,1);
+  }
+  .hero-sub{
+    color:var(--muted);font-size:18px;margin:0 auto;max-width:760px;
+    opacity:0; transform:translateY(18px);
+    transition: all 900ms cubic-bezier(.2,.9,.3,1) 120ms;
+  }
+  .cta{
+    margin-top:28px;display:inline-block;padding:12px 20px;border-radius:12px;
+    background:linear-gradient(90deg, rgba(230,213,155,0.12), rgba(230,213,155,0.06));
+    border:1px solid rgba(230,213,155,0.12);
+    color:var(--accent);text-decoration:none;font-weight:600;margin-left:6px;
+    box-shadow: 0 6px 30px rgba(0,0,0,0.6);
+    opacity:0; transform:translateY(20px);
+    transition:all 800ms cubic-bezier(.2,.9,.3,1) 240ms;
+  }
+
+  /* Content sections */
+  main{position:relative;z-index:3}
+  section{
+    padding:88px 10% 88px;
+    max-width:1200px;margin:0 auto;
+    opacity:0; transform:translateY(28px);
+    transition: all 700ms cubic-bezier(.2,.9,.3,1);
+  }
+  section.revealed{opacity:1; transform:translateY(0)}
+  h2.section-title{
+    font-family:"Noto Serif JP", serif;color:var(--accent);font-size:22px;margin:0 0 18px;
+  }
+  p.lead{color:var(--muted);font-size:16px;line-height:1.9;margin:0 0 8px}
+  .poem{
+    margin-top:18px;padding:18px;border-left:3px solid rgba(230,213,155,0.12);
+    color:#dedede;font-style:italic;background:linear-gradient(180deg, transparent, rgba(255,255,255,0.01));
+    border-radius:8px;
+  }
+
+  /* Story timeline */
+  .story{
+    display:grid;grid-template-columns:1fr 480px;gap:36px;align-items:start;
+  }
+  .story .text{padding-right:12px}
+  .story .visual{
+    height:360px;border-radius:12px;background: linear-gradient(180deg, rgba(255,255,255,0.01), rgba(255,255,255,0.02));
+    display:flex;align-items:center;justify-content:center;color:var(--accent);font-weight:700;
+    position:relative;overflow:hidden;
+    border:1px solid rgba(230,213,155,0.04);
+  }
+
+  /* small screens */
+  @media (max-width:900px){
+    .story{grid-template-columns:1fr;gap:20px}
+    header{padding:10px 16px}
+    .hero-title{font-size:34px}
+    .hero-inner{padding-top:60px}
+    section{padding:64px 6%}
+    nav{display:none}
+  }
+
+  /* footer */
+  footer{
+    border-top:1px solid rgba(230,213,155,0.04);
+    padding:32px 10%; text-align:center;color:#9b9b9b;font-size:13px;
+    background:linear-gradient(180deg, transparent, rgba(0,0,0,0.4));
+  }
+  .disclaimer{font-size:12px;color:#bdbdbd;margin-top:8px}
+
+  /* visual flourishes */
+  .glow{
+    position:absolute;inset:auto 0 auto 0;height:160px;margin:auto;left:0;right:0;top:60%;
+    filter:blur(40px);opacity:0.08;background:radial-gradient(circle at 50% 50%, rgba(230,213,155,0.9), rgba(230,213,155,0.2), transparent 45%);
+    z-index:1;
+  }
+
+  /* reveal utilities for hero */
+  .visible{opacity:1; transform:none}
+</style>
+</head>
+<body>
+  <header>
+    <div class="brand" aria-hidden="false">
+      <div class="logo">殻</div>
+      <div>
+        <h1>殻解教</h1>
+        <div style="font-size:11px;color:rgba(255,255,255,0.12);margin-top:2px">The Church of Shell Liberation</div>
+      </div>
+    </div>
+
+    <nav aria-label="Main navigation">
+      <a href="#doctrine">教義</a>
+      <a href="#ritual">儀式</a>
+      <a href="#story">物語</a>
+      <a href="#houses">集い</a>
+      <a href="#contact">問い合わせ</a>
+    </nav>
+  </header>
+
+  <div class="hero" role="banner" aria-label="Hero">
+    <canvas id="particle-canvas" aria-hidden="true"></canvas>
+
+    <div class="hero-inner">
+      <div class="kicker">象徴的・創作表現</div>
+      <h2 class="hero-title" id="hero-title">肉を越え、光に還る。</h2>
+      <p class="hero-sub">殻は重い。けれど、その重さの中に、私たちが変わる種がある。ここは「殻」を比喩として見つめ、精神的な覚醒と自己超越を象徴する場です。</p>
+      <div style="margin-top:18px">
+        <a class="cta" href="#doctrine">教義を読む</a>
+        <a class="cta" href="#story" style="margin-left:10px">物語で体験</a>
+      </div>
+    </div>
+
+    <div class="glow" aria-hidden="true"></div>
+  </div>
+
+  <main>
+    <section id="doctrine" class="reveal-target">
+      <h2 class="section-title">教義 ― Doctrine ―</h2>
+      <p class="lead">このページはフィクションです。以下の記述は架空の宗教観を物語化したもので、実際の宗教や人物、行為を推奨するものではありません。</p>
+
+      <p class="lead">我々は「殻」を、心や習慣、恐れ、過剰な執着の象徴として捉えます。殻を見つめ、象徴的に手放すことで、内側に眠る光（気づき・変容）を育みます。</p>
+
+      <div class="poem">「殻は作られたかもしれない。だが殻はまた、破られるためにある。」</div>
+    </section>
+
+    <section id="ritual" class="reveal-target">
+      <h2 class="section-title">儀式 ― Rite of Renewal ―</h2>
+      <p class="lead">ここでいう「儀式」はすべて比喩的な実践を指します。静かな呼吸のワーク、自然の中での黙想、アートや身体表現を通して自分の殻に気づき、それを象徴的に手放す練習を奨励します。</p>
+
+      <p class="lead">実生活では、専門家の助言や医療が必要な事柄については必ず専門機関を受診してください。本ページは代替医療や治療法の代替を提案するものではありません。</p>
+    </section>
+
+    <section id="story" class="reveal-target">
+      <h2 class="section-title">物語で体験 ― The Story Path ―</h2>
+
+      <div class="story">
+        <div class="text">
+          <p class="lead">スクロールに合わせて、象徴的な場面（覚醒の段階）が展開します。文章は詩的表現を用い、自己の内面を旅するメタファーとして機能します。</p>
+
+          <div style="margin-top:18px">
+            <article class="episode" data-episode="1">
+              <h3 style="color:var(--accent);margin-top:8px">序章：気づき</h3>
+              <p>朝の風が殻に触れ、亀裂が入る。小さな音が心の奥で鳴り、慣れた世界が少しだけ揺れる。</p>
+            </article>
+
+            <article class="episode" data-episode="2" style="margin-top:16px">
+              <h3 style="color:var(--accent);margin-top:8px">第二：問い</h3>
+              <p>問いは静かにやってくる。何が私を縛っているのか。どの習慣が私を小さくしているのか。</p>
+            </article>
+
+            <article class="episode" data-episode="3" style="margin-top:16px">
+              <h3 style="color:var(--accent);margin-top:8px">第三：実践</h3>
+              <p>呼吸を数え、歩幅を整え、手で土を触る。象徴的な行為が内側の景色を少しずつ変える。</p>
+            </article>
+
+            <article class="episode" data-episode="4" style="margin-top:16px">
+              <h3 style="color:var(--accent);margin-top:8px">終章：光</h3>
+              <p>殻の一片が落ち、視界が広がる。光は外から来るのではなく、内側で芽吹くものであることを知る。</p>
+            </article>
+          </div>
+        </div>
+
+        <div class="visual" id="story-visual" aria-hidden="true">
+          <div id="visual-text" style="padding:18px;text-align:center;max-width:420px;opacity:0.95;">
+            <div style="font-size:18px;letter-spacing:0.06em">覚醒の旅</div>
+            <div id="visual-phrase" style="margin-top:10px;font-family:'Noto Serif JP';font-size:22px;line-height:1.2;color:var(--white)">殻は、今ここで揺らぎ始める。</div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <section id="houses" class="reveal-target">
+      <h2 class="section-title">集い ― Places of Quiet ―</h2>
+      <p class="lead">静かな場所で行うワークショップや詩の会、自然散策を通した気づきの場などを紹介します（このサイトは創作です）。</p>
+      <p class="lead">実際のイベントや集まりを企画する場合は、地域の法令・条例と安全指針を遵守してください。</p>
+    </section>
+
+    <section id="contact" class="reveal-target">
+      <h2 class="section-title">問い合わせ ― Contact ―</h2>
+      <p class="lead">このページは物語表現の一環です。ご意見・ご感想は架空アドレス（example@fiction.local）をご利用ください。</p>
+      <div class="poem">「光は内より生まれる」 — 詩的な標語</div>
+    </section>
+  </main>
+
+  <footer>
+    © 2025 殻解教 — The Church of Shell Liberation (Fiction)<br>
+    <div class="disclaimer">このサイトはフィクション（創作）です。実際の自傷行為、危害、医療の回避を助長する内容は含みません。必要な医療や専門支援は必ず専門機関に相談してください。</div>
+  </footer>
+
+<script>
+/* ---------------------------
+   Particle background (canvas)
+   --------------------------- */
+(function(){
+  const canvas = document.getElementById('particle-canvas');
+  const ctx = canvas.getContext('2d');
+  let w=0,h=0, particles=[];
+  const NUM = 80;
+
+  function resize(){ w = canvas.width = canvas.clientWidth; h = canvas.height = canvas.clientHeight; }
+  window.addEventListener('resize', resize);
+  resize();
+
+  function rand(min,max){ return Math.random()*(max-min)+min; }
+
+  class P {
+    constructor(){
+      this.reset(true);
+    }
+    reset(init){
+      this.x = rand(0,w);
+      this.y = rand(0,h);
+      this.vx = rand(-0.15,0.15);
+      this.vy = rand(-0.05, -0.35);
+      this.r = rand(0.6,2.6);
+      this.life = rand(8,28);
+      this.ttl = this.life * 60;
+      this.alpha = rand(0.02,0.12);
+      if(!init){
+        // respawn near bottom
+        this.x = rand(w*0.2,w*0.8);
+        this.y = h + rand(4,40);
+      }
+    }
+    step(){
+      this.x += this.vx;
+      this.y += this.vy;
+      this.ttl--;
+      if(this.ttl<=0 || this.y < -40 || this.x < -40 || this.x > w+40) this.reset(false);
+    }
+    draw(ctx){
+      ctx.beginPath();
+      ctx.fillStyle = "rgba(230,213,155,"+this.alpha+")";
+      ctx.arc(this.x,this.y,this.r,0,Math.PI*2);
+      ctx.fill();
+    }
+  }
+
+  for(let i=0;i<NUM;i++) particles.push(new P());
+
+  function render(){
+    ctx.clearRect(0,0,w,h);
+    // subtle overlay gradient
+    const grad = ctx.createLinearGradient(0,0,0,h);
+    grad.addColorStop(0, 'rgba(6,6,6,0.0)');
+    grad.addColorStop(1, 'rgba(6,6,6,0.35)');
+    ctx.fillStyle = grad;
+    ctx.fillRect(0,0,w,h);
+
+    // draw particles
+    for(const p of particles){
+      p.step();
+      p.draw(ctx);
+    }
+    requestAnimationFrame(render);
+  }
+  render();
+
+  // tiny interactive nudge on mousemove
+  window.addEventListener('pointermove',(e)=>{
+    for(let i=0;i<6;i++){
+      const p = particles[Math.floor(Math.random()*particles.length)];
+      p.vx += (e.movementX||0)*0.0008;
+      p.vy += (e.movementY||0)*0.0006;
+    }
+  });
+})();
+
+/* ---------------------------
+   Hero reveal animation
+   --------------------------- */
+(function(){
+  const title = document.getElementById('hero-title');
+  const ctas = document.querySelectorAll('.cta');
+  requestAnimationFrame(()=> {
+    title.classList.add('visible');
+    title.style.opacity = 1;
+    title.style.transform = 'translateY(0)';
+    ctas.forEach((c,i)=> setTimeout(()=> c.classList.add('visible'), 260 + i*90));
+  });
+})();
+
+/* ---------------------------
+   Scroll reveal for sections + story visual sync
+   --------------------------- */
+(function(){
+  const targets = document.querySelectorAll('.reveal-target');
+  const options = { root:null, rootMargin:'0px', threshold: 0.14 };
+  const io = new IntersectionObserver((entries)=>{
+    entries.forEach(entry=>{
+      if(entry.isIntersecting){
+        entry.target.classList.add('revealed');
+      }
+    });
+  }, options);
+  targets.forEach(t=> io.observe(t));
+
+  // story sync: highlight visual phrase when episodes come into view
+  const episodes = document.querySelectorAll('.episode');
+  const visualPhrase = document.getElementById('visual-phrase');
+
+  const io2 = new IntersectionObserver((entries)=>{
+    entries.forEach(e=>{
+      if(e.isIntersecting){
+        const num = e.target.getAttribute('data-episode');
+        switch(num){
+          case '1': visualPhrase.textContent = '気づきの風が吹く。'; break;
+          case '2': visualPhrase.textContent = '問いが深くなる。'; break;
+          case '3': visualPhrase.textContent = '静かな実践が景色を変える。'; break;
+          case '4': visualPhrase.textContent = '光は内より芽吹く。'; break;
+          default: visualPhrase.textContent = '覚醒の旅'; break;
+        }
+      }
+    });
+  }, {root:null, threshold:0.6});
+
+  episodes.forEach(ep=> io2.observe(ep));
+})();
+</script>
+</body>
+</html>
